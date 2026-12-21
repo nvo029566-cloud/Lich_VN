@@ -177,6 +177,13 @@ export function DailyCalendarView() {
 
   const navigateDay = useCallback(
     (deltaDays: number) => {
+      if (typeof navigator !== "undefined" && "vibrate" in navigator) {
+        try {
+          navigator.vibrate(8);
+        } catch {
+          // ignore
+        }
+      }
       pendingDirRef.current = deltaDays >= 0 ? "next" : "prev";
       setSelectedDate(shiftDate(selectedDate, deltaDays));
     },
@@ -780,6 +787,27 @@ export function DailyCalendarView() {
           </div>
         </div>
       </section>
+
+      {/* 1B. MOBILE QUICK CALENDAR UTILITIES STRIP */}
+      <div className="no-print grid grid-cols-4 gap-1.5 text-center">
+        {[
+          { href: "/tien-ich-di-dong?tab=compass", icon: "🧭", label: "La Bàn" },
+          { href: "/tien-ich-di-dong?tab=wallpaper", icon: "📱", label: "Màn Hình Khóa" },
+          { href: "/tien-ich-di-dong?tab=countdown", icon: "⏳", label: "Đếm Ngược" },
+          { href: "/mo-tinh-tam", icon: "🪵", label: "Mõ 108 Hạt" },
+        ].map((item) => (
+          <Link
+            key={item.label}
+            href={item.href}
+            className="flex flex-col items-center justify-center gap-1 rounded-xl border border-[#C28E3A]/65 bg-[#FFFDF7] px-1 py-2 text-[10.5px] font-extrabold text-[#7F1D1D] shadow-2xs transition hover:border-[#8B1E1E] hover:bg-[#FEF3C7] active:scale-95"
+          >
+            <span className="text-base leading-none" aria-hidden="true">
+              {item.icon}
+            </span>
+            <span className="leading-tight">{item.label}</span>
+          </Link>
+        ))}
+      </div>
 
       {/* 2. CENTERED TEACUP SUPPORT DIVIDER PILL */}
       <div className="my-1 flex items-center justify-center gap-2 px-2">

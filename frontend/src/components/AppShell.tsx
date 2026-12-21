@@ -7,6 +7,7 @@ import { X, Settings, LogIn, LogOut, Check, Share2, Moon, Sun, Bell, ScrollText,
 import { useApp } from "@/context/AppContext";
 import { apiFetch, type HostProfile } from "@/lib/api";
 import { DongSonDrumLogo, BottomNavIcon, DrawerFolkIcon, type DrawerIconKey } from "@/components/TraditionalIcons";
+import { AppSplashIntro } from "@/components/AppSplashIntro";
 
 const CAN = ["Giáp", "Ất", "Bính", "Đinh", "Mậu", "Kỷ", "Canh", "Tân", "Nhâm", "Quý"];
 const CHI = ["Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ", "Ngọ", "Mùi", "Thân", "Dậu", "Tuất", "Hợi"];
@@ -237,6 +238,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="app-shell">
+      {/* Royal Crimson-Gold App Launch Splash Intro (once per session) */}
+      <AppSplashIntro />
+
       {/* Subtle Ambient Falling Blossoms (Traditional Skin) */}
       {petalsEnabled && profile.uiSkin === "traditional" && (
         <div className="no-print pointer-events-none" aria-hidden="true">
@@ -322,7 +326,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       </header>
 
       {/* Main Content */}
-      <main className="px-3 py-3 sm:px-4">{children}</main>
+      <main key={pathname} className="lv-page-enter px-3 py-3 sm:px-4">{children}</main>
 
       {/* Fixed Bottom Navigation (3 Main Tabs: Tờ Lịch, Xem Ngày, Văn Khấn) */}
       <nav
@@ -339,6 +343,15 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <Link
               key={item.href}
               href={item.href}
+              onClick={() => {
+                if (typeof navigator !== "undefined" && "vibrate" in navigator) {
+                  try {
+                    navigator.vibrate(10);
+                  } catch {
+                    // ignore
+                  }
+                }
+              }}
               className={`flex flex-col items-center justify-center gap-[3px] rounded-[10px] border-[1.5px] px-1 py-1.5 text-[11px] font-extrabold transition-all ${
                 active
                   ? "border-[#F59E0B] text-[#FEF3C7] shadow-[0_3px_10px_rgba(139,30,30,0.35)]"
@@ -485,16 +498,16 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   </Link>
                 </div>
                 <Link
-                  href="/"
+                  href="/tien-ich-di-dong"
                   onClick={() => setDrawerOpen(false)}
                   className="vn-drawer-tile mt-2 flex items-center justify-between p-2.5"
                 >
                   <div className="flex items-center gap-2.5">
                     <DrawerFolkIcon kind="dem-nguoc" size={34} />
                     <div>
-                      <div className="font-bold text-[var(--ink-primary)]">Đếm Ngược &amp; Xuất Hành</div>
+                      <div className="font-bold text-[var(--ink-primary)]">Tiện Ích Lịch Điện Thoại</div>
                       <div className="text-[10.5px] text-[var(--ink-muted)]">
-                        Mốc Ông Táo, Mùng 1 Tết &amp; hướng Hỷ, Tài Thần
+                        La bàn xuất hành, hình nền màn hình khóa &amp; đếm ngược Tết
                       </div>
                     </div>
                   </div>

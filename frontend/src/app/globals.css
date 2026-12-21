@@ -550,6 +550,66 @@ body {
   padding-bottom: calc(82px + env(safe-area-inset-bottom, 0px));
 }
 
+/* App Launch Splash & Smooth Page Entrance Animations */
+@keyframes lvSplashSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes lvSplashPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.72);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes lvSplashRise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes lvSplashBar {
+  0% {
+    width: 0%;
+  }
+  100% {
+    width: 100%;
+  }
+}
+
+@keyframes lvPageEnter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.lv-page-enter {
+  animation: lvPageEnter 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 @page {
   size: A4 portrait;
   margin: 10mm;

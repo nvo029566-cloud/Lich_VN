@@ -126,7 +126,16 @@ export default function MoTinhTamPage() {
     if (!autoPlay) return;
     const ms = Math.round(60000 / bpm);
     const id = setInterval(strikeMo, ms);
-    return () => clearInterval(id);
+
+    // Keep phone screen awake while auto-chanting
+    let sentinel: { release: () => Promise<void> } | null = null;
+    const wl = (navigator as unknown as { wakeLock?: { request: (t: string) => Promise<{ release: () => Promise<void> }> } }).wakeLock;
+    wl?.request("screen").then((s) => { sentinel = s; }).catch(() => {});
+
+    return () => {
+      clearInterval(id);
+      sentinel?.release().catch(() => {});
+    };
   }, [autoPlay, bpm, strikeMo]);
 
   useEffect(() => {
