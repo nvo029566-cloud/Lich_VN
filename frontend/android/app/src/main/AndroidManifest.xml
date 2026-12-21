@@ -47,6 +47,20 @@
                 android:name="android.appwidget.provider"
                 android:resource="@xml/lich_viet_widget_info" />
         </receiver>
+
+        <receiver
+            android:name=".LichVietCountdownWidgetProvider"
+            android:exported="true"
+            android:label="Lịch Việt • Đếm Ngược Rằm &amp; Tết">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="android.intent.action.DATE_CHANGED" />
+                <action android:name="android.intent.action.TIME_SET" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/lich_viet_countdown_widget_info" />
+        </receiver>
     </application>
 
     <!-- Permissions -->

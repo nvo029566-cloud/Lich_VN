@@ -15,6 +15,25 @@ struct LunarSnapshot {
     let isHoangDao: Bool
     let starName: String
     let holiday: String
+    let hyThan: String
+    let taiThan: String
+}
+
+struct MonthGridCell: Identifiable {
+    let id: Int
+    let solarDay: Int?
+    let lunarLabel: String
+    let isToday: Bool
+    let isSunday: Bool
+    let isHoangDao: Bool
+    let isSpecialLunar: Bool
+}
+
+struct UpcomingHolidayInfo {
+    let title: String
+    let lunarDesc: String
+    let solarDateText: String
+    let daysLeft: Int
 }
 
 enum LunarEngine {
@@ -30,8 +49,10 @@ enum LunarEngine {
     ]
     private static let starGood = [true, true, false, false, true, true, false, true, false, false, true, false]
     private static let monthStartChi = [0, 2, 4, 6, 8, 10, 0, 2, 4, 6, 8, 10]
+    private static let hyThanByCan = ["Đông Bắc", "Tây Bắc", "Tây Nam", "Chính Nam", "Đông Nam", "Đông Bắc", "Tây Bắc", "Tây Nam", "Chính Nam", "Đông Nam"]
+    private static let taiThanByCan = ["Đông Nam", "Đông Nam", "Chính Đông", "Chính Đông", "Chính Bắc", "Chính Nam", "Tây Nam", "Tây Nam", "Chính Tây", "Tây Bắc"]
 
-    private static func jdFromDate(_ dd: Int, _ mm: Int, _ yy: Int) -> Int {
+    static func jdFromDate(_ dd: Int, _ mm: Int, _ yy: Int) -> Int {
         let a = (14 - mm) / 12
         let y = yy + 4800 - a
         let m = mm + 12 * a - 3
@@ -40,6 +61,27 @@ enum LunarEngine {
             jd = dd + (153 * m + 2) / 5 + 365 * y + y / 4 - 32083
         }
         return jd
+    }
+
+    private static func jdToDate(_ jd: Int) -> (day: Int, month: Int, year: Int) {
+        let a: Int
+        let b: Int
+        let c: Int
+        if jd > 2299160 {
+            a = jd + 32044
+            b = (4 * a + 3) / 146097
+            c = a - (b * 146097) / 4
+        } else {
+            b = 0
+            c = jd + 32082
+        }
+        let d = (4 * c + 3) / 1461
+        let e = c - (1461 * d) / 4
+        let m = (5 * e + 2) / 153
+        let day = e - (153 * m + 2) / 5 + 1
+        let month = m + 3 - 12 * (m / 10)
+        let year = b * 100 + d - 4800 + m / 10
+        return (day, month, year)
     }
 
     private static func newMoon(_ k: Int) -> Double {
@@ -109,6 +151,31 @@ enum LunarEngine {
         return i - 1
     }
 
+    static func convertLunar2Solar(lunarDay: Int, lunarMonth: Int, lunarYear: Int) -> (day: Int, month: Int, year: Int, jd: Int) {
+        let a11: Int
+        let b11: Int
+        if lunarMonth < 11 {
+            a11 = getLunarMonth11(lunarYear - 1)
+            b11 = getLunarMonth11(lunarYear)
+        } else {
+            a11 = getLunarMonth11(lunarYear)
+            b11 = getLunarMonth11(lunarYear + 1)
+        }
+        let k = Int(floor(0.5 + (Double(a11) - 2415021.076998695) / 29.530588853))
+        var off = lunarMonth - 11
+        if off < 0 { off += 12 }
+        if b11 - a11 > 365 {
+            let leapOff = getLeapMonthOffset(a11)
+            var leapMonth = leapOff - 2
+            if leapMonth < 0 { leapMonth += 12 }
+            if off >= leapOff { off += 1 }
+        }
+        let monthStart = getNewMoonDay(k + off)
+        let jd = monthStart + lunarDay - 1
+        let d = jdToDate(jd)
+        return (d.day, d.month, d.year, jd)
+    }
+
     private static func lookupHoliday(sd: Int, sm: Int, ld: Int, lm: Int, leap: Bool) -> String {
         if !leap {
             if ld == 1 && lm == 1 { return "Mùng 1 Tết" }
@@ -131,15 +198,7 @@ enum LunarEngine {
         return ""
     }
 
-    static func snapshot(for date: Date = Date()) -> LunarSnapshot {
-        var cal = Calendar(identifier: .gregorian)
-        cal.timeZone = TimeZone(identifier: "Asia/Ho_Chi_Minh") ?? TimeZone(secondsFromGMT: 7 * 3600)!
-        let comps = cal.dateComponents([.year, .month, .day, .weekday], from: date)
-        let dd = comps.day ?? 1
-        let mm = comps.month ?? 1
-        let yy = comps.year ?? 2026
-        let wdIdx = max(0, min(6, (comps.weekday ?? 1) - 1))
-
+    static func snapshot(day dd: Int, month mm: Int, year yy: Int, weekdayIdx wdIdx: Int) -> LunarSnapshot {
         let dayNumber = jdFromDate(dd, mm, yy)
         let k = Int(floor((Double(dayNumber) - 2415021.076998695) / 29.530588853))
         var monthStart = getNewMoonDay(k + 1)
@@ -186,7 +245,7 @@ enum LunarEngine {
             solarDay: dd,
             solarMonth: mm,
             solarYear: yy,
-            weekdayName: weekdays[wdIdx],
+            weekdayName: weekdays[max(0, min(6, wdIdx))],
             lunarDay: lunarDay,
             lunarMonth: lunarMonth,
             lunarYear: lunarYear,
@@ -196,7 +255,90 @@ enum LunarEngine {
             yearCanChi: "\(can[yearCan]) \(chi[yearChi])",
             isHoangDao: starGood[starIdx],
             starName: stars[starIdx],
-            holiday: lookupHoliday(sd: dd, sm: mm, ld: lunarDay, lm: lunarMonth, leap: lunarLeap)
+            holiday: lookupHoliday(sd: dd, sm: mm, ld: lunarDay, lm: lunarMonth, leap: lunarLeap),
+            hyThan: hyThanByCan[dayCan],
+            taiThan: taiThanByCan[dayCan]
         )
+    }
+
+    static func snapshot(for date: Date = Date()) -> LunarSnapshot {
+        var cal = Calendar(identifier: .gregorian)
+        cal.timeZone = TimeZone(identifier: "Asia/Ho_Chi_Minh") ?? TimeZone(secondsFromGMT: 7 * 3600)!
+        let comps = cal.dateComponents([.year, .month, .day, .weekday], from: date)
+        return snapshot(
+            day: comps.day ?? 1,
+            month: comps.month ?? 1,
+            year: comps.year ?? 2026,
+            weekdayIdx: (comps.weekday ?? 1) - 1
+        )
+    }
+
+    static func monthGrid(for date: Date = Date()) -> [MonthGridCell] {
+        var cal = Calendar(identifier: .gregorian)
+        cal.timeZone = TimeZone(identifier: "Asia/Ho_Chi_Minh") ?? TimeZone(secondsFromGMT: 7 * 3600)!
+        let comps = cal.dateComponents([.year, .month, .day], from: date)
+        let year = comps.year ?? 2026
+        let month = comps.month ?? 1
+        let todayDay = comps.day ?? 1
+
+        guard let firstOfMonth = cal.date(from: DateComponents(year: year, month: month, day: 1)),
+              let range = cal.range(of: .day, in: .month, for: firstOfMonth) else {
+            return []
+        }
+
+        let firstWeekday = cal.component(.weekday, from: firstOfMonth) // 1=Sun, 2=Mon...
+        let leadingBlanks = (firstWeekday + 5) % 7 // Mon=0 ... Sun=6
+        var cells: [MonthGridCell] = []
+
+        for i in 0..<leadingBlanks {
+            cells.append(MonthGridCell(id: i, solarDay: nil, lunarLabel: "", isToday: false, isSunday: false, isHoangDao: false, isSpecialLunar: false))
+        }
+
+        for d in range {
+            let wd = (leadingBlanks + d - 1) % 7 // 6 = Sunday
+            let snap = snapshot(day: d, month: month, year: year, weekdayIdx: (wd + 1) % 7)
+            let lStr = snap.lunarDay == 1 ? "1/\(snap.lunarMonth)" : "\(snap.lunarDay)"
+            cells.append(MonthGridCell(
+                id: leadingBlanks + d,
+                solarDay: d,
+                lunarLabel: lStr,
+                isToday: d == todayDay,
+                isSunday: wd == 6,
+                isHoangDao: snap.isHoangDao,
+                isSpecialLunar: snap.lunarDay == 1 || snap.lunarDay == 15
+            ))
+        }
+        return cells
+    }
+
+    static func nextMajorHoliday(for date: Date = Date()) -> UpcomingHolidayInfo {
+        let today = snapshot(for: date)
+        let todayJd = jdFromDate(today.solarDay, today.solarMonth, today.solarYear)
+
+        let milestones: [(String, String, Int, Int)] = [
+            ("Ông Công Ông Táo", "23 tháng Chạp ÂL", 23, 12),
+            ("Tết Nguyên Đán", "Mùng 1 Tết ÂL", 1, 1),
+            ("Rằm Tháng Giêng", "15/1 Âm lịch", 15, 1),
+            ("Giỗ Tổ Hùng Vương", "10/3 Âm lịch", 10, 3),
+            ("Lễ Phật Đản", "15/4 Âm lịch", 15, 4),
+            ("Tết Đoan Ngọ", "5/5 Âm lịch", 5, 5),
+            ("Lễ Vu Lan", "15/7 Âm lịch", 15, 7),
+            ("Tết Trung Thu", "15/8 Âm lịch", 15, 8)
+        ]
+
+        var best: UpcomingHolidayInfo?
+        for (title, desc, ld, lm) in milestones {
+            var target = convertLunar2Solar(lunarDay: ld, lunarMonth: lm, lunarYear: today.lunarYear)
+            if target.jd < todayJd {
+                target = convertLunar2Solar(lunarDay: ld, lunarMonth: lm, lunarYear: today.lunarYear + 1)
+            }
+            let diff = max(0, target.jd - todayJd)
+            let solarText = String(format: "%02d/%02d/%04d", target.day, target.month, target.year)
+            let candidate = UpcomingHolidayInfo(title: title, lunarDesc: desc, solarDateText: solarText, daysLeft: diff)
+            if best == nil || candidate.daysLeft < best!.daysLeft {
+                best = candidate
+            }
+        }
+        return best ?? UpcomingHolidayInfo(title: "Tết Nguyên Đán", lunarDesc: "Mùng 1 Tết ÂL", solarDateText: "06/02/2027", daysLeft: 47)
     }
 }

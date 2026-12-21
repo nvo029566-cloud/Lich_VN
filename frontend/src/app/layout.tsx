@@ -50,8 +50,18 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="vi" data-ui-skin="traditional">
+    <html lang="vi" data-ui-skin="traditional" suppressHydrationWarning>
       <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{if(sessionStorage.getItem('lv_splash_seen')==='1'){document.documentElement.classList.add('lv-splash-done');}}catch(e){}`,
+          }}
+        />
+        <style
+          dangerouslySetInnerHTML={{
+            __html: `#lv-boot-cover{position:fixed;inset:0;z-index:99;background:radial-gradient(circle at 50% 38%,#991B1B 0%,#6D1212 52%,#3B0909 100%);pointer-events:none;}html.lv-splash-done #lv-boot-cover{display:none!important;}`,
+          }}
+        />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
@@ -60,6 +70,7 @@ export default function RootLayout({
         />
       </head>
       <body>
+        <div id="lv-boot-cover" aria-hidden="true" />
         <AppProvider>{children}</AppProvider>
       </body>
     </html>

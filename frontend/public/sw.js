@@ -1,4 +1,4 @@
-const CACHE_NAME = "lich-viet-v2";
+const CACHE_NAME = "lich-viet-v3";
 const STATIC_ASSETS = ["/", "/xem-ngay/", "/van-khan/", "/thoi-tiet/", "/tien-ich-di-dong/", "/manifest.json"];
 
 self.addEventListener("install", (event) => {
