@@ -31,3 +31,10 @@ Dự án Android Native đã được cấu hình sẵn tại `d:\Lich\frontend\
   .\gradlew.bat assembleDebug
   ```
   File APK sẽ nằm tại `d:\Lich\frontend\android\app\build\outputs\apk\debug\app-debug.apk`.
+
+## 4. Tạo file cài đặt `.ipa` cho iPhone (cài qua chứng chỉ / Sideloadly / ESign / AltStore)
+Dự án iOS Native đã được cấu hình sẵn tại `d:\Lich\frontend\ios` (Bundle ID: `vn.lichviet.giale`, icon Trống Đồng Đông Sơn 1024×1024).
+1. Mở tab **Actions** trên GitHub → chọn workflow **Build iOS IPA (Lich Viet & Gia Le)** (tự động chạy trên máy macOS Xcode của GitHub mỗi khi push).
+2. Tải về tệp **`LichViet-GiaLe-iOS-IPA`** → giải nén lấy file **`LichViet-GiaLe-unsigned.ipa`**.
+3. Ký và cài lên iPhone bằng chứng chỉ của bạn (ESign, GBox, Scarlet, Sideloadly, AltStore hoặc SideStore).
+

@@ -1,0 +1,60 @@
+name: Build iOS IPA (Lich Viet & Gia Le)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+
+jobs:
+  build-ipa:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install Frontend dependencies
+        working-directory: frontend
+        run: npm ci
+
+      - name: Build Static Web Bundle (100% Offline Mobile)
+        working-directory: frontend
+        run: npm run build
+
+      - name: Sync Capacitor iOS Project
+        working-directory: frontend
+        run: npx cap sync ios
+
+      - name: Build Unsigned Release App (iphoneos)
+        working-directory: frontend/ios/App
+        run: |
+          xcodebuild \
+            -project App.xcodeproj \
+            -scheme App \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            DEVELOPMENT_TEAM="" \
+            build
+
+      - name: Package Unsigned .IPA
+        working-directory: frontend/ios/App
+        run: |
+          mkdir -p ipa_out/Payload
+          cp -R build/Build/Products/Release-iphoneos/App.app ipa_out/Payload/
+          cd ipa_out
+          zip -qry LichViet-GiaLe-unsigned.ipa Payload
+          ls -lh LichViet-GiaLe-unsigned.ipa
+
+      - name: Upload iOS .IPA Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: LichViet-GiaLe-iOS-IPA
+          path: frontend/ios/App/ipa_out/LichViet-GiaLe-unsigned.ipa

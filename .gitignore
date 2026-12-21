@@ -28,6 +28,12 @@ frontend/android/local.properties
 frontend/android/app/src/main/assets/public/
 frontend/android/capacitor-cordova-android-plugins/
 
+# iOS generated artifacts (rebuilt cleanly by Capacitor + macOS CI)
+frontend/ios/App/App/public/
+frontend/ios/App/CapApp-SPM/symlinks/
+frontend/ios/App/build/
+*.ipa
+
 # OS & Editor
 .DS_Store
 Thumbs.db
