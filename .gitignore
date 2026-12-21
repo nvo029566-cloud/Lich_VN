@@ -1,0 +1,35 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Secrets & Environment Variables (NEVER commit API keys!)
+.env
+.env.*
+!.env.example
+
+# Build Outputs
+.next/
+out/
+dist/
+build/
+*.tsbuildinfo
+
+# Local SQLite Database
+*.db
+*.db-journal
+*.sqlite
+
+# Android / Gradle generated artifacts (rebuilt cleanly by Capacitor + CI)
+frontend/android/.gradle/
+frontend/android/build/
+frontend/android/app/build/
+frontend/android/local.properties
+frontend/android/app/src/main/assets/public/
+frontend/android/capacitor-cordova-android-plugins/
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+*.log
+npm-debug.log*

@@ -1,0 +1,185 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String          @id @default(cuid())
+  email        String          @unique
+  passwordHash String
+  fullName     String
+  role         String          @default("USER")
+  createdAt    DateTime        @default(now())
+  updatedAt    DateTime        @updatedAt
+
+  profile      HostProfile?
+  notes        Note[]
+  memorials    MemorialEvent[]
+  family       FamilyMember[]
+  ledger       GiftLedgerEntry[]
+}
+
+model HostProfile {
+  id           String   @id @default(cuid())
+  userId       String?  @unique
+  guestKey     String?  @unique
+  ownerName    String   @default("Nguyễn Văn An")
+  spouseName   String   @default("Trần Thị Bình")
+  birthYear    Int      @default(1991)
+  gender       String   @default("MALE")
+  region       String   @default("TRUNG")
+  roleInFamily String   @default("Gia chủ")
+  address      String   @default("Phường Dịch Vọng, Quận Cầu Giấy, TP. Hà Nội")
+  uiSkin       String   @default("traditional")
+  fontScale    Float    @default(1.0)
+  fontTheme    String   @default("default")
+  reminderDays String   @default("7,3,1,0")
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  user         User?    @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Note {
+  id          String   @id @default(cuid())
+  userId      String?
+  guestKey    String?
+  title       String
+  content     String   @default("")
+  category    String   @default("Cá nhân")
+  dateType    String   @default("SOLAR")
+  solarDate   String
+  lunarDay    Int?
+  lunarMonth  Int?
+  isRecurring Boolean  @default(false)
+  priority    String   @default("NORMAL")
+  completed   Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  user        User?    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([guestKey])
+  @@index([solarDate])
+}
+
+model MemorialEvent {
+  id            String   @id @default(cuid())
+  userId        String?
+  guestKey      String?
+  branchLabel   String   @default("Bên Nội")
+  eventName     String
+  deceasedTitle String   @default("Cụ Ông")
+  deceasedName  String
+  lunarDay      Int
+  lunarMonth    Int
+  deathYear     Int?
+  notes         String   @default("")
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  user          User?    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([guestKey])
+}
+
+model FamilyMember {
+  id           String   @id @default(cuid())
+  userId       String?
+  guestKey     String?
+  treeSide     String   @default("NOI")
+  generation   Int      @default(1)
+  fullName     String
+  courtesyName String   @default("")
+  gender       String   @default("MALE")
+  birthYear    Int?
+  deathYear    Int?
+  isAlive      Boolean  @default(true)
+  roleTitle    String   @default("Thành viên")
+  branchName   String   @default("Chi Trưởng")
+  parentId     String?
+  spouseName   String   @default("")
+  phone        String   @default("")
+  address      String   @default("")
+  notes        String   @default("")
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  user         User?    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([guestKey])
+  @@index([treeSide])
+}
+
+model PrayerCategory {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  name        String
+  description String   @default("")
+  sortOrder   Int      @default(0)
+  prayers     Prayer[]
+}
+
+model Prayer {
+  id         String         @id @default(cuid())
+  categoryId String
+  slug       String         @unique
+  title      String
+  meaning    String
+  offerings  String
+  content    String
+  couplets   String         @default("")
+  regionNote String         @default("")
+  sortOrder  Int            @default(0)
+
+  category   PrayerCategory @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+
+  @@index([categoryId])
+}
+
+model FolkCustom {
+  id        String @id @default(cuid())
+  slug      String @unique
+  topic     String
+  title     String
+  region    String
+  summary   String
+  details   String
+  tags      String @default("")
+}
+
+model HouseholdTip {
+  id       String @id @default(cuid())
+  category String
+  title    String
+  content  String
+}
+
+model GiftLedgerEntry {
+  id         String   @id @default(cuid())
+  userId     String?
+  guestKey   String?
+  eventType  String   @default("CUOI_HOI")
+  direction  String   @default("GIVEN")
+  personName String
+  relation   String   @default("Bạn bè")
+  amount     Int      @default(500000)
+  eventDate  String
+  eventTitle String   @default("")
+  returned   Boolean  @default(false)
+  notes      String   @default("")
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  user       User?    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([guestKey])
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Lịch Việt & Gia Lễ – Lịch Vạn Niên 2026",
+  "short_name": "Lịch Việt",
+  "description": "Lịch Âm Dương hôm nay, Xem Ngày Tốt, Thời Tiết 63 Tỉnh, 88 Văn Khấn Cổ & 240 Phong Tục 3 Miền",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#23120B",
+  "theme_color": "#7B1113",
+  "lang": "vi",
+  "icons": [
+    {
+      "src": "/images/ho-guom.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    }
+  ]
+}

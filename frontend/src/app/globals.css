@@ -1,0 +1,584 @@
+@import "tailwindcss";
+
+:root,
+[data-ui-skin="traditional"] {
+  --bg-backdrop: radial-gradient(circle at 50% 0%, #4a1912 0%, #23120b 55%, #160906 100%);
+  --bg-xuan-paper: #f9f0dc;
+  --bg-card-cream: #fffdf7;
+  --bg-card-warm: #f3e3c3;
+  --vermilion-dark: #6d1212;
+  --vermilion: #8b1e1e;
+  --vermilion-bright: #b91c1c;
+  --gold-border: #c28e3a;
+  --gold-bright: #d97706;
+  --gold-light: #fef3c7;
+  --jade-green: #15803d;
+  --jade-bg: #dcfce7;
+  --cobalt-blue: #1e3a8a;
+  --ink-primary: #1c130b;
+  --ink-secondary: #4a3525;
+  --ink-muted: #6e533e;
+  --base-scale: 1;
+  --font-sans: "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-serif: "Lora", "Times New Roman", serif;
+}
+
+[data-ui-skin="youth-jade"] {
+  --bg-backdrop: radial-gradient(circle at 50% 0%, #103c36 0%, #092622 60%, #051613 100%);
+  --bg-xuan-paper: #eff7f5;
+  --bg-card-cream: #ffffff;
+  --bg-card-warm: #e5f4f1;
+  --vermilion-dark: #094f46;
+  --vermilion: #0d7a6d;
+  --vermilion-bright: #e85d4a;
+  --gold-border: #a8ded4;
+  --gold-bright: #149b8b;
+  --gold-light: #e4f6f3;
+  --jade-green: #0e8a5f;
+  --jade-bg: #e3f9f0;
+  --cobalt-blue: #1d4ed8;
+  --ink-primary: #0a2925;
+  --ink-secondary: #345c56;
+  --ink-muted: #5c837c;
+}
+
+[data-ui-skin="royal-hue"] {
+  --bg-backdrop: radial-gradient(circle at 50% 0%, #1b315d 0%, #101f3d 60%, #081022 100%);
+  --bg-xuan-paper: #f2f5fc;
+  --bg-card-cream: #ffffff;
+  --bg-card-warm: #e9effb;
+  --vermilion-dark: #163161;
+  --vermilion: #1e3f7a;
+  --vermilion-bright: #c94a72;
+  --gold-border: #b8caea;
+  --gold-bright: #d49b35;
+  --gold-light: #ecf1fb;
+  --jade-green: #16796f;
+  --jade-bg: #e6f7f4;
+  --cobalt-blue: #1e3a8a;
+  --ink-primary: #132242;
+  --ink-secondary: #344b78;
+  --ink-muted: #5c729e;
+}
+
+/* Chế Độ Đọc Ban Đêm (Dark Lacquer Mode) */
+[data-dark-mode="true"] {
+  --bg-backdrop: radial-gradient(circle at 50% 0%, #1c0c08 0%, #0e0705 60%, #080403 100%);
+  --bg-xuan-paper: #19120e;
+  --bg-card-cream: #241914;
+  --bg-card-warm: #2e2018;
+  --vermilion-dark: #991b1b;
+  --vermilion: #b91c1c;
+  --vermilion-bright: #ef4444;
+  --gold-border: #8a6428;
+  --gold-bright: #f59e0b;
+  --gold-light: #3b2a14;
+  --jade-green: #4ade80;
+  --jade-bg: #123122;
+  --cobalt-blue: #60a5fa;
+  --ink-primary: #f6ead4;
+  --ink-secondary: #dcc6a2;
+  --ink-muted: #b59a74;
+}
+
+[data-dark-mode="true"] .app-shell {
+  background-color: #19120e !important;
+  color: #f6ead4 !important;
+}
+
+[data-dark-mode="true"] .bg-white,
+[data-dark-mode="true"] .bg-\[\#FFFDF8\],
+[data-dark-mode="true"] .bg-\[\#FFFDF7\],
+[data-dark-mode="true"] .bg-\[\#FFFDF9\],
+[data-dark-mode="true"] .bg-\[\#FFFBF2\],
+[data-dark-mode="true"] .bg-\[\#FAF4E8\],
+[data-dark-mode="true"] .bg-\[\#FAF5E8\],
+[data-dark-mode="true"] .bg-\[\#FDF8EC\],
+[data-dark-mode="true"] .bg-\[\#FBF6EA\],
+[data-dark-mode="true"] .bg-\[\#F5EBDA\] {
+  background-color: #241914 !important;
+  color: #f6ead4 !important;
+  border-color: #6b4e23 !important;
+}
+
+[data-dark-mode="true"] input,
+[data-dark-mode="true"] textarea,
+[data-dark-mode="true"] select {
+  background-color: #1c130f !important;
+  color: #f6ead4 !important;
+  border-color: #8a6428 !important;
+}
+
+[data-dark-mode="true"] .text-\[\#2E1A11\],
+[data-dark-mode="true"] .text-\[\#2B1810\],
+[data-dark-mode="true"] .text-\[\#1C140D\],
+[data-dark-mode="true"] .text-\[\#28150C\],
+[data-dark-mode="true"] .text-\[\#3A2216\],
+[data-dark-mode="true"] .text-\[\#4A2511\],
+[data-dark-mode="true"] .text-\[\#4A3525\],
+[data-dark-mode="true"] .text-\[\#5C3A21\],
+[data-dark-mode="true"] .text-\[\#5C4028\] {
+  color: #ead8b8 !important;
+}
+
+[data-dark-mode="true"] .text-\[\#7B1113\],
+[data-dark-mode="true"] .text-\[\#7F1D1D\],
+[data-dark-mode="true"] .text-\[\#991B1B\] {
+  color: #fbbf24 !important;
+}
+
+html {
+  font-size: calc(clamp(15px, 4vw, 17px) * var(--base-scale));
+  background: #23120b;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--bg-backdrop);
+  color: var(--ink-primary);
+  min-height: 100vh;
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-serif-vn {
+  font-family: var(--font-serif);
+}
+
+/* Centered Mobile-First Traditional Xuan Paper Shell */
+.app-shell {
+  width: 100%;
+  max-width: 520px;
+  min-height: 100vh;
+  margin: 0 auto;
+  background-color: var(--bg-xuan-paper);
+  background-image:
+    radial-gradient(rgba(194, 142, 58, 0.13) 1px, transparent 1px),
+    radial-gradient(rgba(139, 30, 30, 0.05) 1px, transparent 1px);
+  background-size: 20px 20px;
+  background-position: 0 0, 10px 10px;
+  border-left: 3px double var(--gold-border);
+  border-right: 3px double var(--gold-border);
+  box-shadow: 0 0 54px rgba(0, 0, 0, 0.65);
+  padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px));
+  position: relative;
+  overflow-x: clip;
+}
+
+.bottom-nav-shell {
+  max-width: 520px;
+}
+
+@media (min-width: 900px) {
+  .app-shell,
+  .bottom-nav-shell {
+    max-width: 700px;
+  }
+}
+
+.vn-card {
+  background: var(--bg-card-cream);
+  border: 1.5px solid var(--gold-border);
+  border-radius: 18px;
+  box-shadow: 0 4px 14px rgba(92, 64, 40, 0.09);
+}
+
+.vn-card-ornate {
+  background: var(--bg-card-cream);
+  border: 2px solid var(--gold-border);
+  border-radius: 20px;
+  box-shadow: 0 10px 28px rgba(68, 32, 14, 0.18), inset 0 0 0 2px rgba(254, 243, 199, 0.7);
+}
+
+.vn-card-warm {
+  background: var(--bg-card-warm);
+  border: 1px solid var(--gold-border);
+  border-radius: 14px;
+}
+
+.vn-btn-primary {
+  background: linear-gradient(180deg, var(--vermilion) 0%, var(--vermilion-dark) 100%);
+  color: #fef3c7;
+  border: 1px solid var(--gold-border);
+  border-radius: 12px;
+  font-weight: 700;
+  box-shadow: 0 4px 14px rgba(139, 30, 30, 0.28);
+  transition: transform 0.12s ease, filter 0.15s ease;
+}
+
+.vn-btn-primary:hover {
+  filter: brightness(1.06);
+}
+
+.vn-btn-primary:active {
+  transform: scale(0.98);
+}
+
+.vn-pill-active {
+  background: linear-gradient(180deg, var(--vermilion) 0%, var(--vermilion-dark) 100%);
+  color: #fef3c7;
+  border: 1.2px solid var(--gold-border);
+  box-shadow: 0 3px 12px rgba(139, 30, 30, 0.28);
+}
+
+.vn-pill-idle {
+  background: var(--bg-card-cream);
+  color: var(--ink-secondary);
+  border: 1px solid var(--gold-border);
+}
+
+.vn-drawer-tile {
+  background: linear-gradient(180deg, #fffdf9 0%, #fbf3e2 100%);
+  border: 1px solid var(--gold-border);
+  border-radius: 14px;
+  box-shadow: 0 2px 6px rgba(92, 64, 40, 0.08);
+  transition: transform 0.12s ease, background 0.15s ease;
+}
+
+.vn-drawer-tile:hover {
+  background: var(--gold-light);
+  transform: translateY(-1px);
+}
+
+/* Falling Petals subtle ambient animation */
+@keyframes petalFall {
+  0% {
+    transform: translate3d(0, -10px, 0) rotate(0deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.72;
+  }
+  85% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translate3d(38px, 520px, 0) rotate(240deg);
+    opacity: 0;
+  }
+}
+
+.petal-dot {
+  position: fixed;
+  top: -12px;
+  pointer-events: none;
+  z-index: 25;
+  animation: petalFall linear infinite;
+}
+
+/* Exact Teacup / Coffee Support Divider Pill Animations from lichvietvn.com */
+@keyframes lvTeaSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes lvStarTwinkle {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(0.88);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+}
+
+.lv-tea-divider-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  padding: 2px;
+  overflow: hidden;
+  background: #9a3412;
+  box-shadow: 0 2px 10px rgba(180, 83, 9, 0.28);
+}
+
+.lv-tea-divider-beam {
+  position: absolute;
+  inset: -120%;
+  background: conic-gradient(from 0deg, #9a3412, #f59e0b, #fde047, #ffffff, #d97706, #9a3412);
+  animation: lvTeaSpin 3s linear infinite;
+}
+
+.lv-tea-divider-inner {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #fffdf8 0%, #fcecc2 100%);
+  padding: 4px 12px;
+  color: #7c2d12;
+}
+
+.lv-star-twinkle {
+  animation: lvStarTwinkle 2.2s ease-in-out infinite;
+}
+
+/* Silky 60fps GPU-Composited Painting Transitions (Mist, Iris, Slide) + Subtle Ken Burns Drift */
+
+/* 1. Directional Horizontal Glide (slide) */
+@keyframes lvPaintingInNext {
+  0% {
+    opacity: 0;
+    transform: translate3d(32px, 0, 0) scale(1.07);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1.015);
+  }
+}
+
+@keyframes lvPaintingOutNext {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1.015);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-24px, 0, 0) scale(0.99);
+  }
+}
+
+@keyframes lvPaintingInPrev {
+  0% {
+    opacity: 0;
+    transform: translate3d(-32px, 0, 0) scale(1.07);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1.015);
+  }
+}
+
+@keyframes lvPaintingOutPrev {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1.015);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(24px, 0, 0) scale(0.99);
+  }
+}
+
+/* 2. Watercolor Mist Blur Dissolve (mist) */
+@keyframes lvMistIn {
+  0% {
+    opacity: 0;
+    filter: blur(10px) saturate(1.25);
+    transform: scale(1.08);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0px) saturate(1.2);
+    transform: scale(1.015);
+  }
+}
+
+@keyframes lvMistOut {
+  0% {
+    opacity: 1;
+    filter: blur(0px);
+    transform: scale(1.015);
+  }
+  100% {
+    opacity: 0;
+    filter: blur(8px);
+    transform: scale(0.97);
+  }
+}
+
+/* 3. Ink-Wash Iris Bloom (iris) */
+@keyframes lvIrisIn {
+  0% {
+    opacity: 0.35;
+    clip-path: circle(10% at 50% 50%);
+    transform: scale(1.07);
+  }
+  100% {
+    opacity: 1;
+    clip-path: circle(85% at 50% 50%);
+    transform: scale(1.015);
+  }
+}
+
+@keyframes lvIrisOut {
+  0% {
+    opacity: 1;
+    transform: scale(1.015);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.04);
+  }
+}
+
+/* Gentle Crossfade fallback for reduced motion */
+@keyframes lvPaintingInFade {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(1.05);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1.015);
+  }
+}
+
+@keyframes lvPaintingOutFade {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1.015);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(0.985);
+  }
+}
+
+@keyframes lvPaintingKenBurns {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1.015);
+  }
+  100% {
+    transform: translate3d(-8px, -4px, 0) scale(1.055);
+  }
+}
+
+@keyframes lvDayPop {
+  0% {
+    opacity: 0.45;
+    transform: translate3d(0, 6px, 0) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+/* Slide */
+.lv-fx-slide-in-next {
+  animation:
+    lvPaintingInNext 720ms cubic-bezier(0.22, 1, 0.36, 1) both,
+    lvPaintingKenBurns 22s ease-in-out 720ms infinite alternate;
+}
+.lv-fx-slide-out-next {
+  animation: lvPaintingOutNext 660ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.lv-fx-slide-in-prev {
+  animation:
+    lvPaintingInPrev 720ms cubic-bezier(0.22, 1, 0.36, 1) both,
+    lvPaintingKenBurns 22s ease-in-out 720ms infinite alternate;
+}
+.lv-fx-slide-out-prev {
+  animation: lvPaintingOutPrev 660ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Watercolor Mist Blur */
+.lv-fx-mist-in {
+  animation:
+    lvMistIn 820ms cubic-bezier(0.22, 1, 0.36, 1) both,
+    lvPaintingKenBurns 22s ease-in-out 820ms infinite alternate;
+}
+.lv-fx-mist-out {
+  animation: lvMistOut 720ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Ink-Wash Iris Bloom */
+.lv-fx-iris-in {
+  animation:
+    lvIrisIn 840ms cubic-bezier(0.22, 1, 0.36, 1) both,
+    lvPaintingKenBurns 22s ease-in-out 840ms infinite alternate;
+}
+.lv-fx-iris-out {
+  animation: lvIrisOut 720ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Ambient & Day Pop */
+.lv-painting-ambient {
+  animation: lvPaintingKenBurns 22s ease-in-out infinite alternate;
+}
+
+.lv-day-pop {
+  animation: lvDayPop 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lv-fx-slide-in-next,
+  .lv-fx-slide-in-prev,
+  .lv-fx-mist-in,
+  .lv-fx-iris-in {
+    animation: lvPaintingInFade 250ms ease-out both;
+  }
+  .lv-fx-slide-out-next,
+  .lv-fx-slide-out-prev,
+  .lv-fx-mist-out,
+  .lv-fx-iris-out {
+    animation: lvPaintingOutFade 250ms ease-out forwards;
+  }
+  .lv-painting-ambient,
+  .lv-day-pop {
+    animation: none;
+  }
+}
+
+/* Mobile Native App & Safe Area (iPhone Dynamic Island / Android Gesture Bar) */
+html,
+body {
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: contain;
+}
+
+.app-shell > header {
+  padding-top: calc(0.625rem + env(safe-area-inset-top, 0px));
+}
+
+.bottom-nav-shell {
+  padding-bottom: calc(0.375rem + env(safe-area-inset-bottom, 0px));
+}
+
+.app-shell {
+  padding-bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+}
+
+@page {
+  size: A4 portrait;
+  margin: 10mm;
+}
+
+@media print {
+  html,
+  body {
+    background: #ffffff !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .app-shell {
+    max-width: 100% !important;
+    border: none !important;
+    box-shadow: none !important;
+    background: #ffffff !important;
+    background-image: none !important;
+    padding: 0 !important;
+  }
+  .print-so-a4 {
+    box-shadow: none !important;
+    border-radius: 10px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
