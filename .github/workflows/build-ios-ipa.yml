@@ -29,7 +29,13 @@ jobs:
         working-directory: frontend
         run: npx cap sync ios
 
-      - name: Build Unsigned Release App (iphoneos)
+      - name: Register Home & Lock Screen WidgetKit Extension Target
+        working-directory: frontend/ios/App
+        run: |
+          gem install xcodeproj --no-document
+          ruby add_widget_target.rb
+
+      - name: Build Unsigned Release App + WidgetKit Extension (iphoneos)
         working-directory: frontend/ios/App
         run: |
           xcodebuild \
@@ -44,11 +50,12 @@ jobs:
             DEVELOPMENT_TEAM="" \
             build
 
-      - name: Package Unsigned .IPA
+      - name: Package Unsigned .IPA (with Lock/Home Screen Widget)
         working-directory: frontend/ios/App
         run: |
           mkdir -p ipa_out/Payload
           cp -R build/Build/Products/Release-iphoneos/App.app ipa_out/Payload/
+          ls -la ipa_out/Payload/App.app/PlugIns || true
           cd ipa_out
           zip -qry LichViet-GiaLe-unsigned.ipa Payload
           ls -lh LichViet-GiaLe-unsigned.ipa
